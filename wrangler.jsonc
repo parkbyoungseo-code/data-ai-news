@@ -1,0 +1,6 @@
+{
+  "name": "data-ai-news",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "news.bscosmos.com", "custom_domain": true }]
+}

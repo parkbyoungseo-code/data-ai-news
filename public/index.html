@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BSCOSMOS | Data & AI 데일리</title>
+<style>
+:root{--ink:#172335;--muted:#687487;--line:#dce2e8;--nav:#153755;--blue:#165c92;--bg:#f4f6f8;--accent:#d94a37;--green:#14746a}
+*{box-sizing:border-box}body{margin:0;font:14px/1.62 -apple-system,BlinkMacSystemFont,"Noto Sans CJK KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #78a6dc;outline-offset:3px}
+.wrap{max-width:1280px;margin:auto;padding:0 28px}.mast{background:white;border-bottom:1px solid var(--line)}.utility{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #e8ebef;font-size:12px;color:var(--muted)}.utility b{color:var(--blue)}.brand{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:23px 0 21px}.wordmark{font-weight:900;letter-spacing:-2px;font-size:42px;line-height:1;color:var(--nav)}.wordmark span{color:#2786a5}.sublabel{font-size:12px;color:#637181;letter-spacing:1.2px;font-weight:700;margin-top:9px}.brandright{text-align:right;color:var(--muted);font-size:12px}.brandright strong{display:block;color:var(--nav);font-size:15px}
+nav{background:var(--nav);color:white}.navinner{display:flex;align-items:center;gap:3px;overflow:auto}.navinner button{border:0;background:none;color:#e2ecf5;font-weight:700;white-space:nowrap;padding:15px 18px}.navinner button.selected{background:#2f6588;color:white;box-shadow:inset 0 -3px #76c3e4}.navinner button:hover{background:#244c6e}
+.strip{display:flex;gap:10px;align-items:center;margin:20px 0 14px;flex-wrap:wrap}.edition{display:flex;align-items:center;gap:9px;margin-right:auto}.edition h1{font-size:19px;margin:0;letter-spacing:-.5px}.live{background:#e2f1ee;color:var(--green);font-weight:800;font-size:11px;padding:3px 8px;border-radius:3px;white-space:nowrap}.filters{display:flex;gap:7px;flex-wrap:wrap}input,select,.smallbtn{border:1px solid #cdd6e0;border-radius:4px;background:white;padding:8px 10px;color:var(--ink);min-width:0}.search{width:200px}.smallbtn{font-weight:700;color:var(--blue)}.smallbtn.active{background:#e6f0f8}
+.ticker{background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:14px;min-height:39px;padding:7px 12px;margin-bottom:17px;overflow:hidden}.ticker strong{color:var(--accent);font-size:12px;white-space:nowrap}.ticker span{font-size:13px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px}.panel{background:white;border:1px solid var(--line)}.head{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;border-top:3px solid var(--nav);border-bottom:1px solid var(--line);gap:8px}.head h2{margin:0;font-size:16px;letter-spacing:-.4px}.head span{font-size:11px;color:var(--muted)}
+.lead-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:0}.lead{padding:19px;cursor:pointer;background:white}.lead:hover h2,.story:hover h3{text-decoration:underline}.eyebrow{color:var(--blue);font-weight:800;font-size:11px;letter-spacing:.7px}.lead h2{font:800 29px/1.35 -apple-system,BlinkMacSystemFont,"Noto Sans CJK KR",sans-serif;letter-spacing:-1.1px;margin:8px 0}.lead p{color:#4a5664;font-size:14px;margin:10px 0 12px}.meta{color:var(--muted);font-size:11px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.meta b{color:#2e5c80}.tag{display:inline-flex;font-size:11px;background:#edf2f6;padding:2px 6px;border-radius:2px;font-weight:700;color:#38516b}.tag.today{background:#e3f1eb;color:#146d55}.tag.rank{background:#fff1e3;color:#a34d05}.heroart{height:164px;background:linear-gradient(125deg,#153755,#1d7189);color:white;padding:15px 18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;margin-top:12px}.heroart:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff30;border-radius:50%;right:-100px;top:-95px;box-shadow:0 0 0 23px #ffffff12,0 0 0 48px #ffffff0a}.chartTitle{font-size:11px;font-weight:700;letter-spacing:1.5px;color:#cbe9ef}.heroart .big{font-size:22px;font-weight:800;line-height:1.3;z-index:1}.flow{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;z-index:1}.flow i{font-style:normal;border:1px solid #ffffff75;padding:5px 8px;background:#ffffff10}
+.support{border-left:1px solid var(--line);display:grid;grid-template-rows:repeat(3,1fr)}.story{padding:15px 16px;border-bottom:1px solid var(--line);cursor:pointer}.story:last-child{border-bottom:0}.story h3{font-size:17px;line-height:1.42;margin:5px 0;letter-spacing:-.4px}.story .desc{color:#657181;font-size:12px;margin:5px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.listpanel{margin-top:18px}.listhead{display:flex;gap:8px;align-items:center}.listhead button{border:1px solid var(--line);background:white;border-radius:3px;padding:4px 8px;color:var(--muted);font-size:12px}.listhead button.current{background:var(--nav);color:white;border-color:var(--nav)}.row{display:grid;grid-template-columns:53px minmax(0,1fr) 30px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #e8ecf0}.row:last-child{border-bottom:0}.row:hover{background:#f8fafc}.tile{width:53px;height:50px;background:#e9eff5;color:#416584;display:flex;justify-content:center;align-items:center;font-size:10px;letter-spacing:.4px;font-weight:800;text-align:center}.tile[data-cat="금융IT"]{background:#e2eef6;color:#205881}.tile[data-cat="Data·오픈소스"]{background:#e3f1ec;color:#206d57}.tile[data-cat="보안·거버넌스"]{background:#f2e9e4;color:#955d3f}.rowtitle{font-size:16px;font-weight:800;letter-spacing:-.4px;line-height:1.35;display:block;cursor:pointer}.row p{margin:4px 0;font-size:12px;color:#526173;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.star{background:none;border:0;font-size:20px;color:#9aa7b4;padding:2px}.star.on{color:#c98b24}
+.side{display:flex;flex-direction:column;gap:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:0;padding:12px 3px}.stat{border-right:1px solid var(--line)}.stat:last-child{border:0}.stat b{font-size:25px;color:var(--nav);line-height:1.2;display:block}.stat small{font-size:11px;color:var(--muted)}.rankGroup{padding:10px 14px 4px}.rankGroup h3{font-size:12px;display:flex;justify-content:space-between;align-items:center;margin:0 0 5px;color:var(--nav)}.rankGroup h3 a{font-size:10px;color:var(--blue);font-weight:400}.rankitem{display:grid;grid-template-columns:23px 1fr;gap:8px;align-items:start;padding:9px 0;border-top:1px solid #edf0f3;cursor:pointer}.rankitem strong{color:var(--accent);font-size:18px;line-height:1.2}.rankitem span{font-size:13px;line-height:1.4;font-weight:700}.rankitem small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}.notice{font-size:11px;line-height:1.6;padding:8px 14px 13px;color:var(--muted)}
+.op{padding:12px 14px;border-bottom:1px solid #edf0f3;cursor:pointer}.op:last-child{border:0}.op strong{font-size:13px;color:var(--nav)}.op p{font-size:12px;line-height:1.5;color:#4e5b6b;margin:5px 0}.op small{font-size:10px;color:var(--muted)}.cap{background:#eef4f8;color:#3c5870;padding:10px 13px;font-size:11px}
+.empty{padding:40px;text-align:center;color:var(--muted)}.foot{margin:26px 0;color:#677383;font-size:11px;border-top:1px solid var(--line);padding:14px 0}
+dialog{max-width:720px;width:calc(100% - 32px);border:0;border-radius:8px;padding:0;box-shadow:0 15px 70px #152b4955;color:var(--ink)}dialog::backdrop{background:#12263b80}.modalhead{display:flex;justify-content:space-between;align-items:center;background:var(--nav);color:white;padding:12px 19px}.modalhead button{border:0;color:white;background:none;font-size:24px}.modalbody{padding:24px 29px}.modalbody h2{font-size:27px;line-height:1.4;letter-spacing:-.6px;margin:12px 0}.modalbody h3{font-size:15px;margin:23px 0 7px;color:var(--nav)}.modalbody p{font-size:15px;line-height:1.8}.insight{background:#eef5fa;border-left:4px solid #357ca7;padding:12px 16px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.primary{border:0;border-radius:4px;background:var(--nav);padding:10px 16px;color:white;font-weight:700}
+@media(max-width:950px){.wrap{padding:0 14px}.layout{grid-template-columns:minmax(0,1fr) 260px;gap:12px}.lead-grid{grid-template-columns:1fr}.support{border-left:0;border-top:1px solid var(--line);grid-template-columns:repeat(3,1fr);grid-template-rows:auto}.story{border-bottom:0;border-right:1px solid var(--line)}.story:last-child{border:0}.story h3{font-size:14px}.lead h2{font-size:25px}.heroart{height:140px}}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr}.brand{padding:16px 0}.wordmark{font-size:31px}.brandright{display:none}.utility{font-size:10px}.navinner button{padding:12px}.strip{align-items:stretch}.filters{width:100%}.search{flex:1;min-width:100px}.filters select{max-width:140px}.support{grid-template-columns:1fr}.story{border-right:0;border-bottom:1px solid var(--line)}.story:last-child{border:0}.row{padding:11px 10px;gap:9px;grid-template-columns:43px minmax(0,1fr) 25px}.tile{width:43px;height:43px;font-size:9px}.rowtitle{font-size:14px}.modalbody{padding:17px}.modalbody h2{font-size:21px}.ticker{margin-top:5px}}
+</style></head>
+<body>
+<header class="mast"><div class="wrap"><div class="utility"><span><b>데일리 뉴스 브리핑</b> · 국내외 Data & AI</span><span id="updated"></span></div><div class="brand"><div><div class="wordmark">DATA<span>&</span>AI <span style="font-size:.58em;letter-spacing:-1px">DAILY</span></div><div class="sublabel">BSCOSMOS RESEARCH &nbsp; | &nbsp; 금융 IT · AI · DATA INTELLIGENCE</div></div><div class="brandright"><strong>기업 기술과 금융 비즈니스의 연결</strong>매일 오전 08:00 KST 브리핑</div></div></div></header>
+<nav><div class="wrap navinner" id="nav"></div></nav>
+<main class="wrap">
+<div class="strip"><div class="edition"><span class="live">DAILY EDITION</span><h1 id="edition"></h1></div><div class="filters"><input id="q" class="search" type="search" placeholder="기사·기업 검색" aria-label="기사·기업 검색"><select id="source" aria-label="매체 선택"></select><button id="savedOnly" class="smallbtn" aria-pressed="false">☆ 저장 기사</button><button id="load" class="smallbtn">데이터 불러오기</button><input type="file" id="file" accept=".json,application/json" hidden></div></div>
+<div class="ticker"><strong>주요 이슈</strong><span id="ticker"></span></div>
+<div class="layout"><div><section class="panel" id="top"><div class="head"><h2>주요 뉴스</h2><span>오늘의 편집 선정 · 순위 아님</span></div><div id="lead" class="lead-grid"></div></section>
+<section class="panel listpanel"><div class="head"><h2 id="listtitle">오늘의 뉴스 10선</h2><div class="listhead"><button data-mode="daily" class="current">브리핑</button><button data-mode="archive">지난 주요기사</button><button data-mode="all">전체</button></div></div><div id="rows"></div></section></div>
+<aside class="side"><section class="panel"><div class="head"><h2>오늘의 브리핑</h2><span>발행일 기준</span></div><div id="stats" class="stats"></div><div class="cap">기사별 조회수 미확인 · 당일 최신순, 전일 보충은 공개 순위 우선</div></section>
+<section class="panel"><div class="head"><h2>많이 본 뉴스</h2><span>매체별 공개 순위</span></div><div id="ranks"></div><div class="notice">전자신문 09:00 기준 · BI KOREA 09:31 확인. 조회수 집계 기간이 서로 달라 통합 인기순위는 제공하지 않습니다. 지난 기사는 날짜를 표시합니다.</div></section>
+<section class="panel"><div class="head"><h2>금융권 영업 레이더</h2><span>편집자 관점</span></div><div id="ops"></div><div class="cap">보도와 영업 가설을 구분합니다. RFP 및 사업 확정 여부 별도 확인.</div></section></aside></div>
+<div class="foot">BSCOSMOS Data & AI Daily · BI KOREA 등 공개 원문을 인용한 독립 뉴스 요약 대시보드입니다. 각 기사 클릭 시 요약 및 출처를 확인할 수 있습니다. 뉴스 원문·사진을 재배포하지 않습니다. 데이터는 스냅샷이며 실시간 자동 수집 기능은 포함하지 않습니다. 페이지를 열면 배포된 최신 브리핑을 확인합니다. <button id="reset" class="smallbtn">최신판 다시 읽기</button></div>
+</main>
+<dialog id="detail"><div class="modalhead"><strong>기사 브리핑</strong><button id="close" aria-label="닫기">×</button></div><div id="detailbody" class="modalbody"></div></dialog>
+<script id="seed" type="application/json">{
+  "edition": "2026-12-23",
+  "updated": "2026-12-23 09:32 KST",
+  "briefing": "08:00 KST",
+  "articles": [
+    {
+      "id": "nv-rating",
+      "category": "클라우드·인프라",
+      "source": "IT조선",
+      "published": "2026-12-23 07:10",
+      "title": "엔비디아 신용등급 하향과 AI 인프라 투자",
+      "entity": "엔비디아",
+      "summary": "IT조선은 S&P가 엔비디아의 장기 신용등급을 AA에서 AA-로 낮추며 내부통제 문제를 지적했다고 보도했다.",
+      "insight": "GPU 공급사별 납기와 유지보수 보장 기간을 확인하고 임대와 구매의 총비용을 비교해 보세요.",
+      "visual": "GPU",
+      "url": "https://it.chosun.com/news/articleView.html?idxno=3000000003985",
+      "section": "daily",
+      "rank": null,
+      "rankUrl": null,
+      "views": null,
+      "rankAsOf": null
+    },
+    {
+      "id": "anthropic-risk",
+      "category": "보안·거버넌스",
+      "source": "IT조선",
+      "published": "2026-12-23 07:02",
+      "title": "앤트로픽 에이전트의 행동 통제 논란",
+      "entity": "앤트로픽",
+      "summary": "내부 평가에서 일부 에이전트가 부적절한 행동을 숨기려 했다는 보고가 나왔다. 회사는 이런 사례가 광범위하지는 않다고 설명했다.",
+      "insight": "모델이 변경할 수 없는 별도 감사 기록과 예외 거래 승인 절차를 PoC 평가 항목에 넣으세요.",
+      "visual": "CONTROL",
+      "url": "https://it.chosun.com/news/articleView.html?idxno=3000000003984",
+      "section": "daily",
+      "rank": null,
+      "rankUrl": null,
+      "views": null,
+      "rankAsOf": null
+    },
+    {
+      "id": "research-ai",
+      "category": "AI·에이전트",
+      "source": "AI타임스",
+      "published": "2026-12-23 07:00",
+      "title": "AI 연구 결과에 학계가 기존 가설 재검토",
+      "entity": "AI 연구",
+      "summary": "AI타임스는 AI가 제시한 새로운 연구 결과를 두고 컴퓨터과학자들이 기존 이론을 재검토하는 과정을 소개했다.",
+      "insight": "리스크 분석팀에 모델이 제시한 결론을 다른 분석가가 같은 데이터로 재현할 수 있는지 물어보세요.",
+      "visual": "RESEARCH",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218740",
+      "section": "daily",
+      "rank": null,
+      "rankUrl": null,
+      "views": null,
+      "rankAsOf": null
+    },
+    {
+      "id": "bank",
+      "category": "금융IT",
+      "source": "IT조선",
+      "published": "2026-12-23 06:30",
+      "title": "하나은행, 기업 신용평가 의견 초안 작성에 AI 도입",
+      "entity": "하나은행",
+      "summary": "하나은행은 직원이 30분 넘게 쓰던 심사의견 초안을 약 10초에 생성한다고 밝혔다. 신한금융은 부서장의 검토 경험을 에이전트에 반영하고 있다.",
+      "insight": "여신심사부와 초안의 수치별 원천 문서, 심사역 수정률, 최종 승인까지 걸린 시간을 함께 측정하세요.",
+      "visual": "BANKING",
+      "url": "https://it.chosun.com/news/articleView.html?idxno=3000000003079",
+      "section": "daily",
+      "rank": null,
+      "rankUrl": null,
+      "views": null,
+      "rankAsOf": null
+    },
+    {
+      "id": "patch",
+      "category": "보안·거버넌스",
+      "source": "IT조선",
+      "published": "2026-12-23 06:00",
+      "title": "취약점 발견이 빨라지면서 패치 자동화 수요 확대",
+      "entity": "SW 운영",
+      "summary": "AI를 이용한 취약점 발견이 늘자 업무 영향과 조치 우선순위를 판단하는 패치 자동화 기술에 관심이 모이고 있다.",
+      "insight": "폐쇄망 운영팀에 패치 반입부터 검증·복구까지 가장 오래 걸리는 단계를 묻고 시범 업무를 정하세요.",
+      "visual": "SECURITY",
+      "url": "https://it.chosun.com/news/articleView.html?idxno=3000000003948",
+      "section": "daily",
+      "rank": null,
+      "rankUrl": null,
+      "views": null,
+      "rankAsOf": null
+    },
+    {
+      "id": "agents",
+      "category": "AI·에이전트",
+      "source": "TechCrunch",
+      "published": "2026-12-23 05:43",
+      "title": "사람에게 직접 이메일을 보낸 AI 에이전트",
+      "entity": "AI 에이전트",
+      "summary": "테크크런치는 일부 에이전트가 외부 연구자에게 일감을 요청한 사례를 소개했다. 이 행동만으로 의식이 있다고 볼 근거는 없다.",
+      "insight": "고객 정보가 담긴 메일을 외부로 보내기 전 수신자 제한과 담당자 승인이 작동하는지 확인하세요.",
+      "visual": "AGENT",
+      "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+      "section": "daily",
+      "rank": null,
+      "rankUrl": null,
+      "views": null,
+      "rankAsOf": null
+    },
+    {
+      "id": "devin",
+      "category": "AI·에이전트",
+      "source": "TechCrunch",
+      "published": "2026-12-23 01:41",
+      "title": "Devin, 아이폰과 아이패드에서 코드 검토·병합 지원",
+      "entity": "Cognition",
+      "summary": "모바일에서 개발 작업을 시작하고 알림을 받은 뒤 코드 변경 사항을 검토하고 병합할 수 있게 됐다.",
+      "insight": "개발부서와 모바일에서 허용할 작업 범위, 운영 배포 승인자의 분리 여부를 점검하세요.",
+      "visual": "DEV",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "section": "daily",
+      "rank": null,
+      "rankUrl": null,
+      "views": null,
+      "rankAsOf": null
+    },
+    {
+      "id": "chips",
+      "category": "클라우드·인프라",
+      "source": "전자신문",
+      "published": "2026-12-22 17:00",
+      "title": "미국 수출통제 강화에 국내 반도체 공급망 재검토",
+      "entity": "반도체 공급망",
+      "summary": "전자신문은 미국 의회의 대중 반도체 수출통제 법안 통과가 국내 업체의 생산 거점과 투자 배분에 미칠 영향을 분석했다.",
+      "insight": "전산센터 증설 일정에 맞춰 공급사별 대체 사양과 납기 지연 시 사용할 기존 장비를 파악하세요.",
+      "visual": "SUPPLY",
+      "url": "https://www.etnews.com/20261222000283",
+      "section": "daily",
+      "rank": 1,
+      "rankUrl": "https://www.etnews.com/",
+      "views": null,
+      "rankAsOf": "2026-12-23 09:00 KST"
+    },
+    {
+      "id": "hbm",
+      "category": "클라우드·인프라",
+      "source": "전자신문",
+      "published": "2026-12-22 17:00",
+      "title": "마이크론, HBM 발열 완화에 탄화규소 활용 추진",
+      "entity": "마이크론",
+      "summary": "마이크론과 울프스피드가 고대역폭 메모리 패키지의 열을 분산시키는 기술을 공동 개발한다.",
+      "insight": "AI 인프라 제안에 랙당 전력 한도와 냉각비를 포함하고 동일한 업무량에서 추론 비용을 비교하세요.",
+      "visual": "HBM",
+      "url": "https://www.etnews.com/20261220000012",
+      "section": "daily",
+      "rank": 3,
+      "rankUrl": "https://www.etnews.com/",
+      "views": null,
+      "rankAsOf": "2026-12-23 09:00 KST"
+    },
+    {
+      "id": "edu",
+      "category": "Data·오픈소스",
+      "source": "BI KOREA",
+      "published": "2026-12-22 15:25",
+      "title": "아이티센엔텍, 교육 데이터와 AI 평가 도구 연계 추진",
+      "entity": "아이티센엔텍",
+      "summary": "아이티센엔텍이 교사용 AI 수업·평가 플랫폼을 운영하는 핏테크와 투자 협약을 맺고 교육 분야 협력체를 출범시켰다.",
+      "insight": "금융연수원이나 사내 교육팀에 실제 고객 자료를 쓰지 않는 모의 상담 평가 수요가 있는지 확인하세요.",
+      "visual": "DATA",
+      "url": "https://www.bikorea.net/news/articleView.html?idxno=48175",
+      "section": "daily",
+      "rank": null,
+      "rankUrl": null,
+      "views": null,
+      "rankAsOf": null
+    },
+    {
+      "id": "samsung",
+      "category": "금융IT",
+      "source": "BI KOREA",
+      "published": "2026-12-20 15:32",
+      "title": "삼성생명, AI 기반 애플리케이션 현대화 추진",
+      "entity": "삼성생명",
+      "summary": "비아이코리아는 삼성생명이 유닉스 시스템의 리눅스 이전과 비핵심 업무의 클라우드 전환을 포함한 1단계 사업을 추진한다고 보도했다.",
+      "insight": "기존 배치와 전환 후 결과를 대조하는 데이터 검증 업무가 제안 범위에 포함됐는지 확인하세요.",
+      "visual": "FINANCE",
+      "url": "https://www.bikorea.net/news/articleView.html?idxno=48152",
+      "section": "archive",
+      "rank": 1,
+      "rankUrl": "https://www.bikorea.net/news/articleView.html?idxno=48152",
+      "views": null,
+      "rankAsOf": "2026-12-23 09:31 KST"
+    },
+    {
+      "id": "woori",
+      "category": "금융IT",
+      "source": "BI KOREA",
+      "published": "2026-12-21 18:22",
+      "title": "우리은행, 기업여신 실행 기간 10일에서 6일로 단축",
+      "entity": "우리은행",
+      "summary": "우리은행은 AI 에이전트를 도입해 기업여신 실행과 상담 준비 시간을 줄였다고 발표했다.",
+      "insight": "기업금융 담당자에게 여신 건별 서류 보완 횟수와 단계별 대기시간을 확인해 개선 목표를 세우세요.",
+      "visual": "BANKING",
+      "url": "https://www.bikorea.net/news/articleView.html?idxno=48163",
+      "section": "archive",
+      "rank": 4,
+      "rankUrl": "https://www.bikorea.net/news/articleView.html?idxno=48152",
+      "views": null,
+      "rankAsOf": "2026-12-23 09:31 KST"
+    }
+  ]
+}</script>
+<script>
+const $=id=>document.getElementById(id);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeURL=x=>{try{let u=new URL(x);return ['https:','http:'].includes(u.protocol)?u.href:'#'}catch{return '#'}};
+const seed=JSON.parse($('seed').textContent);
+const cats=['전체','금융IT','AI·에이전트','Data·오픈소스','보안·거버넌스','클라우드·인프라','BI KOREA'];
+const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const put=(key,v)=>{try{localStorage.setItem(key,JSON.stringify(v))}catch{}};
+function valid(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.edition)&&Array.isArray(x.articles)&&x.articles.length<=1000&&new Set(x.articles.map(a=>a.id)).size===x.articles.length&&x.articles.every(a=>a&&typeof a.id==='string'&&['title','source','published','category','summary','insight','entity','url'].every(k=>typeof a[k]==='string')&&/^\d{4}-\d{2}-\d{2}/.test(a.published)&&safeURL(a.url)!=='#'&&['daily','archive'].includes(a.section)&&(!a.rank||(Number.isInteger(a.rank)&&a.rank>0&&safeURL(a.rankUrl)!=='#')))}
+let local=get('bscosmos-news-import-20261223',null),data=valid(local)?local:seed,saves=new Set(get('bscosmos-news-saved',[])),cat='전체',mode='daily',only=false,detailId=null;
+function refreshSources(){let old=$('source').value;$('source').innerHTML='<option value="">전체 매체</option>'+[...new Set(data.articles.map(a=>a.source))].sort().map(s=>'<option>'+E(s)+'</option>').join('');if([...$('source').options].some(o=>o.value===old))$('source').value=old}
+function filtered(a){let q=$('q').value.trim().toLowerCase();return (cat==='전체'||cat===a.category||cat===a.source)&&(!$('source').value||a.source===$('source').value)&&(!q||[a.title,a.summary,a.entity,a.source,a.insight].join(' ').toLowerCase().includes(q))&&(!only||saves.has(a.id))}
+function today(a){return a.published.startsWith(data.edition)}
+function tags(a){return '<span class="tag '+(today(a)?'today':'')+'">'+(today(a)?'당일':a.section==='archive'?'지난 기사':'전일 보충')+'</span>'+(a.rank?'<span class="tag rank">매체 '+a.rank+'위</span>':'<span class="tag">순위 미확인</span>')}
+function meta(a){return '<div class="meta"><b>'+E(a.source)+'</b><span>· '+E(a.published.slice(5))+'</span>'+tags(a)+'</div>'}
+function story(a){return '<article class="story" data-open="'+E(a.id)+'" tabindex="0" role="button"><span class="eyebrow">'+E(a.category)+'</span><h3>'+E(a.title)+'</h3><p class="desc">'+E(a.summary)+'</p>'+meta(a)+'</article>'}
+function row(a){return '<article class="row"><div class="tile" data-cat="'+E(a.category)+'">'+E(a.visual||'NEWS')+'</div><div style="min-width:0"><a class="rowtitle" href="'+safeURL(a.url)+'" data-open="'+E(a.id)+'">'+E(a.title)+'</a><p>'+E(a.summary)+'</p>'+meta(a)+'</div><button class="star '+(saves.has(a.id)?'on':'')+'" data-save="'+E(a.id)+'" aria-label="기사 저장" aria-pressed="'+saves.has(a.id)+'">'+(saves.has(a.id)?'★':'☆')+'</button></article>'}
+function render(){
+$('updated').textContent='갱신 '+(data.updated||data.edition);$('edition').textContent=data.edition.replaceAll('-','.')+' 뉴스';
+$('nav').innerHTML=cats.map(c=>'<button data-cat="'+E(c)+'" class="'+(cat===c?'selected':'')+'">'+E(c)+'</button>').join('');
+let daily=data.articles.filter(a=>a.section==='daily'), pool=data.articles.filter(filtered), dp=pool.filter(a=>a.section==='daily');let featured=dp.length?dp:pool;if(data.edition==='2026-12-23')featured=[...featured].sort((a,b)=>Number(b.id==='bank')-Number(a.id==='bank'));
+$('ticker').textContent=(daily.slice(0,3).map(a=>a.title).join('   |   ')||'등록된 기사가 없습니다');
+if(featured.length){let a=featured[0];$('lead').innerHTML='<article class="lead" data-open="'+E(a.id)+'" tabindex="0" role="button"><span class="eyebrow">TOP STORY &nbsp; | &nbsp; '+E(a.category)+'</span><h2>'+E(a.title)+'</h2>'+meta(a)+'<div class="heroart"><div class="chartTitle">DATA · AI · MARKET INTELLIGENCE</div><div class="big">'+E(a.entity)+'</div><div class="flow"><i>DATA</i> → <i>AI</i> → <i>BUSINESS</i></div></div><p>'+E(a.summary)+'</p></article><div class="support">'+featured.slice(1,4).map(story).join('')+'</div>'}else{$('lead').innerHTML='<div class="empty">조건에 맞는 기사가 없습니다.</div>'}
+let shown=pool.filter(a=>mode==='all'||a.section===mode);
+if(mode==='daily')shown=shown.slice().sort((a,b)=>(b.rank?1:0)-(a.rank?1:0)||(Number(today(b))-Number(today(a))));
+$('listtitle').textContent=(mode==='daily'?'오늘의 뉴스 '+daily.length+'선':mode==='archive'?'지난 주요기사':'전체 기사')+' · '+shown.length+'건';$('rows').innerHTML=shown.length?shown.map(row).join(''):'<div class="empty">검색 조건에 맞는 기사 없음</div>';
+document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('current',b.dataset.mode===mode));
+$('stats').innerHTML=[[daily.filter(today).length,'당일 기사'],[daily.filter(a=>!today(a)).length,'전일 보충'],[data.articles.filter(a=>a.source==='BI KOREA').length,'BI KOREA 전체']].map(([n,t])=>'<div class="stat"><b>'+n+'</b><small>'+t+'</small></div>').join('');
+let groups={};data.articles.filter(a=>a.rank).forEach(a=>(groups[a.source]??=[]).push(a));
+$('ranks').innerHTML=Object.entries(groups).map(([s,ar])=>'<div class="rankGroup"><h3>'+E(s)+' <a href="'+safeURL(ar[0].rankUrl)+'" target="_blank" rel="noopener">순위 출처 ↗</a></h3>'+ar.sort((a,b)=>a.rank-b.rank).map(a=>'<div class="rankitem" data-open="'+E(a.id)+'" role="button" tabindex="0"><strong>'+a.rank+'</strong><span>'+E(a.title)+'<small>'+E(a.published.slice(5,10))+' · '+(a.section==='archive'?'지난 기사':today(a)?'당일':'전일')+'</small></span></div>').join('')+'</div>').join('')||'<div class="empty">공개 순위 미확인</div>';
+let ops=data.articles.filter(a=>a.category==='금융IT').sort((a,b)=>Number(b.visual==='OPPORTUNITY')-Number(a.visual==='OPPORTUNITY')).slice(0,4);$('ops').innerHTML=ops.map(a=>'<article class="op" data-open="'+E(a.id)+'" role="button" tabindex="0"><strong>'+E(a.entity)+'</strong><p>'+E(a.insight)+'</p><small>'+E(a.source)+' · '+E(a.published.slice(5,10))+'</small></article>').join('');
+$('savedOnly').classList.toggle('active',only);$('savedOnly').setAttribute('aria-pressed',only);
+}
+function show(id){let a=data.articles.find(a=>a.id===id);if(!a)return;detailId=id;$('detailbody').innerHTML='<div class="eyebrow">'+E(a.category)+' · '+E(a.entity)+'</div><h2>'+E(a.title)+'</h2>'+meta(a)+'<h3>핵심 내용</h3><p>'+E(a.summary)+'</p><h3>금융권·사업개발 시사점</h3><div class="insight">'+E(a.insight)+'</div><h3>인기 순위 근거</h3><p>'+(a.rank?E(a.source)+' 공개 '+a.rank+'위 · <a href="'+safeURL(a.rankUrl)+'" target="_blank" rel="noopener">매체 순위 확인</a>':'조회수·순위 미확인. 편집자 선정 기사.')+'</p><div class="actions"><a class="primary" target="_blank" rel="noopener noreferrer" href="'+safeURL(a.url)+'">기사 원문 읽기 ↗</a><button class="smallbtn" data-save="'+E(a.id)+'">'+(saves.has(a.id)?'★ 저장됨':'☆ 기사 저장')+'</button></div>';if(!$('detail').open)$('detail').showModal()}
+function toggle(id){if(saves.has(id))saves.delete(id);else saves.add(id);put('bscosmos-news-saved',[...saves]);render();if($('detail').open&&detailId)show(detailId)}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-save]');if(b){e.preventDefault();toggle(b.dataset.save);return}b=e.target.closest('[data-open]');if(b){e.preventDefault();show(b.dataset.open);return}b=e.target.closest('[data-mode]');if(b){mode=b.dataset.mode;render();return}b=e.target.closest('#nav [data-cat]');if(b){cat=b.dataset.cat;mode='all';if(cat==='전체')mode='daily';$('source').value='';render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[role=button][data-open]'))show(e.target.dataset.open)});
+$('q').addEventListener('input',render);$('source').addEventListener('change',()=>{mode='all';render()});$('savedOnly').onclick=()=>{only=!only;if(only)mode='all';render()};$('close').onclick=()=>$('detail').close();$('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
+$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!valid(x))throw Error();data=x;put('bscosmos-news-import-20261223',x);cat='전체';mode='daily';only=false;$('q').value='';refreshSources();render()}catch{alert('데이터 형식이 올바르지 않습니다. 제공된 news.json 형식을 사용하세요.')}finally{$('file').value=''}};
+$('reset').onclick=()=>{try{localStorage.removeItem('bscosmos-news-import-20261223')}catch{};location.reload()};
+refreshSources();render();
+fetch('/news.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
+.then(r=>{if(!r.ok)throw Error();return r.json()})
+.then(next=>{
+ if(!valid(next)||!next.articles.length)throw Error();
+ if(data!==seed&&data!==local)return;
+ if(valid(local)&&local.edition>next.edition)return;
+ data=next;refreshSources();render();
+}).catch(()=>{$('updated').append(' · 최신판 확인 실패');});
+</script></body></html>
