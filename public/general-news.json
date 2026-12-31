@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31 07:45 KST",
+  "updatedAt": "2026-12-31 10:24 KST",
   "dateLabel": "2026-12-31",
   "categories": [
     "전체",
@@ -50,6 +50,20 @@
       "publishedAt": "2026-12-31 05:02",
       "url": "https://www.yna.co.kr/view/AKR20261230175400001",
       "whyMatters": "금융권 공공기관·조합의 지방이전 방향과 학생 시위 대응 의혹이 새해 첫날부터 정치 쟁점으로 부상하며, 국민의힘의 공세가 이어지고 있습니다."
+    },
+    {
+      "id": "eco-pay31",
+      "category": "경제",
+      "title": "여신금융협회, AI 에이전트 결제 공동 기준 추진",
+      "summaryLines": [
+        "카드사의 AI 에이전트 결제를 위한 인프라 검증을 추진한다.",
+        "검증 결과를 토대로 업권 공통 기준을 정할 계획이다.",
+        "스테이블코인 제도화에 맞춰 카드사의 업무 근거 마련도 추진한다."
+      ],
+      "source": "이투데이",
+      "publishedAt": "2026-12-31 08:51",
+      "url": "https://www.etoday.co.kr/news/view/2667194?trc=right_categori_news",
+      "whyMatters": "카드사마다 다른 AI 결제 승인·검증 절차를 통일할 실증 계획이다."
     },
     {
       "id": "eco-01",

@@ -1,8 +1,50 @@
 {
   "edition": "2026-12-31",
-  "updated": "2026-12-31 07:05 KST",
+  "updated": "2026-12-31 10:24 KST",
   "briefing": "08:00 KST",
   "articles": [
+    {
+      "id": "n261231-yang",
+      "category": "AI·에이전트",
+      "source": "전자신문",
+      "published": "2026-12-31 09:03",
+      "title": "양주시, 상위법 변경과 자치법규를 매일 대조하는 AI 구축",
+      "summary": "양주시는 당직·재난 대응과 법규 정비를 지원하는 시스템 두 개를 구축했다. 위임 조항과 바뀐 법령을 대조해 정비 후보를 찾고 담당자가 검토한다. · 조회수 미확인 · 순위 미확인",
+      "insight": "금융사 준법팀과 규정 한 건을 골라 개정 영향이 있는 내규를 찾는 시간과 누락 건수를 기존 방식과 비교하자.",
+      "entity": "양주시",
+      "url": "https://www.etnews.com/20261231000005",
+      "section": "daily",
+      "rank": null,
+      "rankUrl": null,
+      "visual": "AI",
+      "views": null,
+      "viewsStatus": "미확인",
+      "rankStatus": "미확인",
+      "rankAsOf": null,
+      "period": "당일",
+      "timeSource": "https://www.etnews.com/20261231000005"
+    },
+    {
+      "id": "n261231-card",
+      "category": "금융IT",
+      "source": "이투데이",
+      "published": "2026-12-31 08:51",
+      "title": "여신금융협회, AI 에이전트 결제 공동 기준 추진",
+      "summary": "협회는 신년사에서 카드사의 AI 결제 인프라를 실증해 공동 기준을 마련하겠다고 밝혔다. 스테이블코인 관련 업무 근거도 마련할 계획이다. · 조회수 미확인 · 순위 미확인",
+      "insight": "카드사의 기존 실증에서 위임 철회와 중복 결제 방지까지 검증하는지 확인하자. 기준 수립 계획은 신규 발주가 아니다.",
+      "entity": "여신금융협회",
+      "url": "https://www.etoday.co.kr/news/view/2667194?trc=right_categori_news",
+      "section": "daily",
+      "rank": null,
+      "rankUrl": null,
+      "visual": "FRAUD",
+      "views": null,
+      "viewsStatus": "미확인",
+      "rankStatus": "미확인",
+      "rankAsOf": null,
+      "period": "당일",
+      "timeSource": "https://www.etoday.co.kr/news/view/2667194?trc=right_categori_news"
+    },
     {
       "id": "n261231-usd",
       "category": "금융IT",
@@ -172,48 +214,6 @@
       "timeSource": "https://techcrunch.com/2026/12/30/the-21-top-fintech-proptech-smart-cities-startups-from-disrupt-startup-battlefield/"
     },
     {
-      "id": "n261230-sk",
-      "category": "클라우드·인프라",
-      "source": "전자신문",
-      "published": "2026-12-30 17:28",
-      "title": "SK하이닉스, ASML과 9조 원대 노광장비 장기 계약",
-      "summary": "AI 메모리 수요에 대응해 ASML의 DUV 노광장비를 9조 3,135억 원 규모로 확보하기로 했다. · 조회수 미확인 · 전자신문 종합 4위",
-      "insight": "기업금융팀에 협력사별 장비 납기와 외화 결제 일정을 묶어 운전자금 수요를 예측하는 분석을 제안하자.",
-      "entity": "SK하이닉스",
-      "url": "https://www.etnews.com/20261230000441",
-      "section": "daily",
-      "rank": 4,
-      "rankUrl": "https://www.etnews.com/",
-      "visual": "SUPPLY",
-      "views": null,
-      "viewsStatus": "미확인",
-      "rankStatus": "공개",
-      "rankAsOf": "전자신문 종합 TOP10 NEWS 06:40 기준 · 집계 기간 미표시 · 2026-12-31 07:05 KST 확인",
-      "period": "전일 보충",
-      "timeSource": "https://www.etnews.com/20261230000441"
-    },
-    {
-      "id": "n261230-nav",
-      "category": "금융IT",
-      "source": "전자신문",
-      "published": "2026-12-30 12:00",
-      "title": "공정위, 네이버파이낸셜과 두나무 결합 불허",
-      "summary": "전자신문은 공정위가 8개 시장의 경쟁 제한 가능성과 이용자 기반 및 데이터 결합에 따른 진입장벽을 우려했다고 전했다. · 조회수 미확인 · 전자신문 경제 5위",
-      "insight": "금융지주 데이터팀과 제휴사별 접근 권한과 이용 목적을 점검하고 계약 종료 시 권한 회수가 가능한지 시험하자.",
-      "entity": "네이버파이낸셜·두나무",
-      "url": "https://www.etnews.com/20261230000218",
-      "section": "daily",
-      "rank": 5,
-      "rankUrl": "https://www.etnews.com/news/section.html?id1=02",
-      "visual": "PLATFORM",
-      "views": null,
-      "viewsStatus": "미확인",
-      "rankStatus": "공개",
-      "rankAsOf": "전자신문 경제 많이 본 기사 · 집계 기간 미표시 · 2026-12-31 07:05 KST 확인",
-      "period": "전일 보충",
-      "timeSource": "https://www.etnews.com/20261230000218"
-    },
-    {
       "id": "bi48199",
       "category": "클라우드·인프라",
       "source": "BI KOREA",
@@ -230,7 +230,7 @@
       "views": null,
       "viewsStatus": "미확인",
       "rankStatus": "공개",
-      "rankAsOf": "BI KOREA 인기기사 · 집계 기간 미표시 · 2026-12-31 07:05 KST 확인",
+      "rankAsOf": "BI KOREA 인기기사 · 집계 기간 미표시 · 2026-12-31 10:24 KST 확인",
       "period": "지난 기사",
       "timeSource": "https://www.bikorea.net/news/articleView.html?idxno=48199"
     },
@@ -251,7 +251,7 @@
       "views": null,
       "viewsStatus": "미확인",
       "rankStatus": "공개",
-      "rankAsOf": "BI KOREA 인기기사 · 집계 기간 미표시 · 2026-12-31 07:05 KST 확인",
+      "rankAsOf": "BI KOREA 인기기사 · 집계 기간 미표시 · 2026-12-31 10:24 KST 확인",
       "period": "지난 기사",
       "timeSource": "https://www.bikorea.net/news/articleView.html?idxno=48196"
     },
@@ -272,7 +272,7 @@
       "views": null,
       "viewsStatus": "미확인",
       "rankStatus": "공개",
-      "rankAsOf": "BI KOREA 인기기사 · 집계 기간 미표시 · 2026-12-31 07:05 KST 확인",
+      "rankAsOf": "BI KOREA 인기기사 · 집계 기간 미표시 · 2026-12-31 10:24 KST 확인",
       "period": "지난 기사",
       "timeSource": "https://www.bikorea.net/news/articleView.html?idxno=48190"
     },
@@ -298,5 +298,5 @@
       "timeSource": "https://www.etnews.com/20261229000332"
     }
   ],
-  "selection": "12월 30일 08:00부터 31일 07:05 KST까지. 당일 8건 최신순, 전일 보충 2건은 공개 순위표별 구분. 지난 주요기사 별도. BI KOREA 최신 기사 12월 29일 09:26로 기간 내 기사 미확인."
+  "selection": "당일 10건, 공개 통합 순위 미확인으로 발행시각 내림차순. 지난 기사 별도. BI KOREA 목록 최신 12월 29일 09:26, 인기 1~3위 재확인."
 }
